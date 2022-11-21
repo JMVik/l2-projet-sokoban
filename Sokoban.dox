@@ -9,6 +9,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <grid.h>
+#include <player.c>
 
 /**
     * \struct grid
@@ -107,3 +108,19 @@ void display(Grid* grid){
 		printf("\n");
 	}
 }
+
+/**
+    * \struct Player
+    * \brief Structure de joueur
+    *
+    * La structure de joueur contient les informations du joueur qui sont : une position en x et une position en y.
+*/
+
+struct Player{
+    int x; ///< Position en x
+    int y; ///< Position en y
+} *Player;
+
+/**
+    * Nous n'avons pas réussi a faire la fonction move_player.
+*/
