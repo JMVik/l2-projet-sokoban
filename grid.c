@@ -12,7 +12,7 @@ Grid init_level(const char* file_path){
 		fprintf(stderr, "Error %s not found", file_path);
 		exit(-1);
 	}
-	char line[100] = {0};
+	char line[100] = {0};	// on crée un tableau de char qui va contenir 0
 	int number_column = 0; // nombre de colonnes
 	int number_row = 0;	// nombre de lignes
 	int number_goals = 0;	// nombre d'objectifs
