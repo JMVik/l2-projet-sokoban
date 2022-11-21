@@ -10,3 +10,5 @@ $(EXEC): $(OBJ)
 clean:
 	rm -rf *.o
 
+zip:
+    tar -zcvf HIEBEL_Theo__TOUSSAINT_JeanMatthieu.tar.gz main.c structure.c operation.c Makefile
