@@ -1,6 +1,7 @@
 # Projet Sokoban
 
-
+Jean-Matthieu Toussaint
+Théo Hiebel
 
 ## Getting started
 
