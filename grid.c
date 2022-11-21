@@ -31,7 +31,6 @@ Grid init_level(const char* file_path){
 			CaseType current_case = line[i];
 			// on stocke le caractère dans le tableau de la structure grid
 			grid.game_grid[current_row][i] = current_case;
-			}
 		}
 		current_row++;
 	}
