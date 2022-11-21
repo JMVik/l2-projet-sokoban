@@ -1,0 +1,109 @@
+/**
+    * \file grid.c
+    * \brief Programme pour remplir une grille avec les informations d'un fichier
+    * \author Théo.H et Jean-Matthieu.T
+    * \version 1.0 
+    * \date 21/11/2022
+*/
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <grid.h>
+
+/**
+    * \struct grid
+    * \brief Structure de grille
+    *
+    * La structure de grille contient les informations de la grille qui sont : des murs, des  boites, un joueur, un but, une case vide, 
+    * un nombre de ligne et un nombre de colonne.
+*/
+
+struct Grid{
+	enum CaseType** game_grid; ///< Tableau contenant les entités présents dans le jeu
+	int column_number; ///< Nombre de colonne de game_grid
+	int row_number; ///< Nomber de ligne de game_grid
+	Player player; ///< Position du joueur
+} *Grid;
+
+/**
+    * \enum CaseType
+    * \brief Type de case
+    *
+    * CaseType est un type d'énumération qui contient les différents types de cases qui sont : un mur, une boite, un joueur, un but, une case vide.
+*/
+
+enum CaseType{
+    WALL, ///< Mur = '#'
+    BOX, ///< Boite = '$'
+    PLAYER, ///< Joueur = '@'
+    GOAL, ///< But = '.'
+    NONE ///< Case vide = ' '
+};
+
+/**
+    * \enum Direction
+    * \brief Direction que peux prendre le joueur
+*/
+
+enum Direction{
+    UP, ///< Haut
+    DOWN, ///< Bas
+    LEFT, ///< Gauche
+    RIGHT ///< Droite
+};
+
+/**
+    * \fn Grid init_level(const char* file_path)
+    * \brief Fonction qui initialise le niveau
+    *
+    * \param file_path Chemin du fichier
+    * \return grid Grille
+    *
+    * La fonction init_level initialise le niveau en lisant le fichier et en remplissant la grille.
+*/
+
+Grid init_level(const char* file_path){
+
+	FILE* file = fopen(file_path, "r");
+	if(!file){
+		fprintf(stderr, "Error %s not found", file_path);
+		exit(-1);
+	}
+	char line[100] = {0};
+	int number_column = 0;
+	int number_row = 0;
+	int number_goals = 0;
+	fgets(line, 100, file);
+	sscanf(line, "%d %d %d", &number_column, &number_row, &number_goals);
+	grid.colum_number = number_column;
+	grid.row_number = number_row;
+	int current_row = 0;
+	int current_goal = 0;
+	while(fgets(line, 100, file)){
+		for(int i = 0; i < number_column; i++){
+			CaseType current_case = line[i];
+			grid.game_grid[current_row][i] = current_case;
+		}
+		current_row++;
+	}
+	fclose(file);
+	return &grid;
+}
+
+/**
+    * \fn void display(Grid* grid)
+    * \brief Fonction qui affiche la grille
+    *
+    * \param grid Grille
+    *
+    * La fonction display affiche la grille.
+*/
+
+void display(Grid* grid){
+	for(int i = 0; i < grid->row_number; i++){
+		for(int j = 0; j < grid->colum_number; j++){
+			printf("%c", grid->game_grid[i][j]);
+		}
+		printf("\n");
+	}
+}
