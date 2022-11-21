@@ -12,13 +12,12 @@ Grid init_level(const char* file_path){
 		fprintf(stderr, "Error %s not found", file_path);
 		exit(-1);
 	}
-	char line[100] = {0};	// on crée un tableau de char qui va contenir 0
+	char line[100] = {0};	// on crée un tableau de char
 	int number_column = 0; // nombre de colonnes
 	int number_row = 0;	// nombre de lignes
 	int number_goals = 0;	// nombre d'objectifs
-	// on lit la première ligne du fichier
-	fgets(line, 100, file);
-	sscanf(line, "%d %d %d", &number_column, &number_row, &number_goals);
+	fgets(line, 100, file);	// on lit la première ligne du fichier
+	sscanf(line, "%d %d %d", &number_column, &number_row, &number_goals);	// on récupère les informations de la première ligne
 	// on stocke les informations dans la structure grid
 	grid.colum_number = number_column;
 	grid.row_number = number_row;
