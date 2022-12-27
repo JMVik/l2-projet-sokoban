@@ -1,6 +1,86 @@
 #include <stdlib.h>
 #include <stdio.h>
+#include "player.h"
 
-int move_player(Direction d, Grid g){
-    
+int move_player(Direction d, Grid* g){
+    // On récupère la position du joueur
+    int x = g->player.x;
+    int y = g->player.y;
+    // On récupère la case devant le joueur
+    int x2 = x;
+    int y2 = y;
+    switch(d){
+        case TOP : {
+            y2++;
+            break;
+        }
+        case LEFT : {
+            x2--;
+            break;
+        }
+        case RIGHT : {
+            x2++;
+            break;
+        }
+        case BOTTOM : {
+            y2--;
+            break;
+        }
+    }
+    // On vérifie que la case devant le joueur n'est pas un mur ou une boite sur une cible
+    if(g->game_grid[y2][x2] != NONE && g->game_grid[y2][x2] != BOX_ON_GOAL){
+        return 0;
+    }
+    // On vérifie si la case devant le joueur contient une boite
+    if(g->game_grid[y2][x2] == BOX){
+        // On vérifie que la case derrière la boite est valide
+        int x3 = x2;
+        int y3 = y2;
+        switch(d){
+            case TOP : {
+                y3++;
+                break;
+            }
+            case LEFT : {
+                x3--;
+                break;
+            }
+            case RIGHT : {
+                x3++;
+                break;
+            }
+            case BOTTOM : {
+                y3--;
+                break;
+            }
+        }
+        // On vérifie que la case derrière la boite est vide ou une cible
+        if(g->game_grid[y3][x3] != NONE && g->game_grid[y3][x3] != GOAL){
+            return 0;
+        }
+        // Si la case derrière la boite est une cible
+        if(g->game_grid[y3][x3] == GOAL){
+            // On déplace la boite
+            g->game_grid[y3][x3] = BOX_ON_GOAL;
+            g->game_grid[y2][x2] = PLAYER;
+            g->game_grid[y][x] = NONE;
+            g->player.x = x2;
+            g->player.y = y2;
+            g->goal_number--;
+            return 1;
+        }
+        // Si la case derrière la boite est vide on déplace la boite
+        g->game_grid[y3][x3] = BOX;
+        g->game_grid[y2][x2] = PLAYER;
+        g->game_grid[y][x] = NONE;
+        g->player.x = x2;
+        g->player.y = y2;
+        return 1;
+    }
+    // On déplace le joueur
+    g->game_grid[y2][x2] = PLAYER;
+    g->game_grid[y][x] = NONE;
+    g->player.x = x2;
+    g->player.y = y2;
+    return 1;
 }
