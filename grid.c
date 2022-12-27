@@ -40,7 +40,7 @@ Grid init_level(const char* file_path){
 	return &grid;
 }
 
-//Créez une fonction display qui prend en paramètre un pointeur vers la structure créée ci-dessus et qui permet d'afficher le niveau.
+
 void display(Grid* grid){
 	// on parcours chaque ligne
 	for(int i = 0; i < grid->row_number; i++){
@@ -52,3 +52,17 @@ void display(Grid* grid){
 		printf("\n");
 	}
 }
+
+
+bool is_level_completed(Grid* grid){
+	// On récupère le nombre d'objectifs
+	int number_goals = grid->goal_number;
+	// Si le nombre d'objectifs est égal à 0, le niveau est terminé
+	if(number_goals == 0){
+		return true;
+	}
+	// Sinon, le niveau n'est pas terminé
+	return false;
+}
+
+
