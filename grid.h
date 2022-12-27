@@ -1,4 +1,5 @@
 #include "player.h"
+#include "player.c"
 #ifndef GRID_HEADER
 #define GRID_HEADER
 
@@ -8,6 +9,7 @@ enum CaseType{
 	PLAYER = '@',
 	GOAL = '.',
 	NONE = ' '
+	BOX_ON_GOAL = '*',
 };
 
 enum Direction{
@@ -27,7 +29,8 @@ struct Grid{
 	int column_number; ///< Nombre de colonne de game_grid
 	int row_number; ///< Nomber de ligne de game_grid
 	Player player; ///< Position du joueur
-} *Grid;
+	int goal_number; ///< Nombre de cibles dans le niveau
+} Grid;
 void init_level(const char* file_path);
 
 #endif
