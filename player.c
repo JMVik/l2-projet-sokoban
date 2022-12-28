@@ -28,7 +28,8 @@ int move_player(Direction d, Grid* g){
         }
     }
     // On vérifie que la case devant le joueur n'est pas un mur ou une boite sur une cible
-    if(g->game_grid[y2][x2] != NONE && g->game_grid[y2][x2] != BOX_ON_GOAL){
+    if(g->game_grid[y2][x2] == WALL || g->game_grid[y2][x2] == BOX_ON_GOAL){
+        printf("Impossible de se déplacer dans cette direction\n");
         return 0;
     }
     // On vérifie si la case devant le joueur contient une boite
@@ -56,6 +57,7 @@ int move_player(Direction d, Grid* g){
         }
         // On vérifie que la case derrière la boite est vide ou une cible
         if(g->game_grid[y3][x3] != NONE && g->game_grid[y3][x3] != GOAL){
+            printf("Impossible de se déplacer dans cette direction\n");
             return 0;
         }
         // Si la case derrière la boite est une cible
@@ -67,6 +69,8 @@ int move_player(Direction d, Grid* g){
             g->player.x = x2;
             g->player.y = y2;
             g->goal_number--;
+            printf("Le déplacement a été effectué\n");
+            printf("Nombre de cibles restantes : %d\n", g->goal_number);
             return 1;
         }
         // Si la case derrière la boite est vide on déplace la boite
@@ -75,6 +79,7 @@ int move_player(Direction d, Grid* g){
         g->game_grid[y][x] = NONE;
         g->player.x = x2;
         g->player.y = y2;
+        printf("Le déplacement a été effectué\n");
         return 1;
     }
     // On déplace le joueur
@@ -82,5 +87,6 @@ int move_player(Direction d, Grid* g){
     g->game_grid[y][x] = NONE;
     g->player.x = x2;
     g->player.y = y2;
+    printf("Le déplacement a été effectué\n");
     return 1;
 }
