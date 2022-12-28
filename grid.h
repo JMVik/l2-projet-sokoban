@@ -24,7 +24,7 @@ enum Direction{
  * @brief Cette structure contient les informations 
  * concernant la grille du jeu et son contenu
  */
-struct Grid{
+typedef struct grid {
 	enum CaseType** game_grid; ///< Tableau contenant les entités présents dans le jeu
 	int column_number; ///< Nombre de colonne de game_grid
 	int row_number; ///< Nomber de ligne de game_grid
