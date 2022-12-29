@@ -2,6 +2,9 @@
 #include <stdlib.h>
 #include <stdio.h>
 
+Grid nouvGrid(){
+	return NULL;
+}
 
 // On veut modifier cette fonction afin de remplir la structure grid avec les informations du fichier
 // On veut aussi que la fonction retourne un pointeur vers la structure grid
@@ -14,7 +17,7 @@ Grid init_level(const char* file_path){
 		fprintf(stderr, "Error %s not found", file_path);
 		exit(-1);
 	}
-	/**char line[100] = {0};	// on crée un tableau de char
+	char line[100] = {0};	// on crée un tableau de char
 	int number_column = 0; // nombre de colonnes
 	int number_row = 0;	// nombre de lignes
 	int number_goals = 0;	// nombre d'objectifs
@@ -40,27 +43,25 @@ Grid init_level(const char* file_path){
 			grid->game_grid[i][j] = c;
 			// Si le caractère est un joueur, on initialise la position du joueur
 			if(c == PLAYER){
-				grid->player.x = j;
-				grid->player.y = i;
+				Player player = grid->player;
+				player->x = j;
+				player->y = i;
 			}
 		}
-	}**/
+	}
 	// On ferme le fichier
 	fclose(file);
 	// On retourne la grille
 	return grid;
 }
 	
-Grid nouvGrid(){
-	return NULL;
-}
 
 
-void display(Grid* grid){
+void display(Grid grid){
 	// on parcours chaque ligne
 	for(int i = 0; i < grid->row_number; i++){
 		// on parcours chaque colonne
-		for(int j = 0; j < grid->colum_number; j++){
+		for(int j = 0; j < grid->column_number; j++){
 			// on affiche le caractère
 			printf("%c", grid->game_grid[i][j]);
 		}
@@ -69,7 +70,7 @@ void display(Grid* grid){
 }
 
 
-bool is_level_completed(Grid* grid){
+bool is_level_completed(Grid grid){
 	// On récupère le nombre d'objectifs
 	int number_goals = grid->goal_number;
 	// Si le nombre d'objectifs est égal à 0, le niveau est terminé
