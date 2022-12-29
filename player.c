@@ -1,8 +1,8 @@
 #include <stdlib.h>
 #include <stdio.h>
-#include "player.h"
+#include "grid.h"
 
-int move_player(Direction d, Grid* g){
+int move_player(enum Direction d, Grid* g){
     // On récupère la position du joueur
     int x = g->player.x;
     int y = g->player.y;
