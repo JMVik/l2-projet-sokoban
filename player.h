@@ -4,11 +4,17 @@
 #include "grid.h"
 
 
-typedef struct {
-	int x; ///< position en x du joueur
-	int y; ///< position en y du joueur
-} Player;
+/**
+ * @struct Player player.h
+ * @brief Cette structure contient les informations 
+ * concernant la position du joueur
+ */
 
-int move_player(enum Direction d, Grid* g);
+typedef struct player {
+	int x; ///< Position x du joueur
+	int y; ///< Position y du joueur
+} StrPlayer, *Player;
+
+int move_player(enum Direction d, Grid g);
 
 #endif
