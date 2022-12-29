@@ -1,9 +1,9 @@
 #include <stdio.h>
-#include "grid.h"
+#include "player.c"
 #include "grid.c"
 #include <stdbool.h>
-int main(void){
-	
+
+int main(){
 	bool run = true;
 	while(run){
 		char entry = fgetc(stdin);
