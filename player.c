@@ -2,10 +2,11 @@
 #include <stdio.h>
 #include "grid.h"
 
-int move_player(enum Direction d, Grid* g){
+int move_player(enum Direction d, Grid g){
     // On récupère la position du joueur
-    int x = g->player.x;
-    int y = g->player.y;
+    Player p1 = g->player;
+    int x = p1->x;
+    int y = p1->y;
     // On récupère la case devant le joueur
     int x2 = x;
     int y2 = y;
@@ -66,8 +67,8 @@ int move_player(enum Direction d, Grid* g){
             g->game_grid[y3][x3] = BOX_ON_GOAL;
             g->game_grid[y2][x2] = PLAYER;
             g->game_grid[y][x] = NONE;
-            g->player.x = x2;
-            g->player.y = y2;
+            p1->x = x2;
+            p1->y = y2;
             g->goal_number--;
             printf("Le déplacement a été effectué\n");
             printf("Nombre de cibles restantes : %d\n", g->goal_number);
@@ -77,16 +78,16 @@ int move_player(enum Direction d, Grid* g){
         g->game_grid[y3][x3] = BOX;
         g->game_grid[y2][x2] = PLAYER;
         g->game_grid[y][x] = NONE;
-        g->player.x = x2;
-        g->player.y = y2;
+        p1->x = x2;
+        p1->y = y2;
         printf("Le déplacement a été effectué\n");
         return 1;
     }
     // On déplace le joueur
     g->game_grid[y2][x2] = PLAYER;
     g->game_grid[y][x] = NONE;
-    g->player.x = x2;
-    g->player.y = y2;
+    p1->x = x2;
+    p1->y = y2;
     printf("Le déplacement a été effectué\n");
     return 1;
 }
