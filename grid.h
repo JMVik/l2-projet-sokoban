@@ -1,15 +1,23 @@
+/**
+    * @file grid.h
+    * @brief Contient la structure de grille et les en-têtes des fonctions de grid.c
+    * @author Théo.H et Jean-Matthieu.T
+    * @version 1.0 
+    * @date 21/11/2022
+*/
+
 #include "base.h"
 #include "player.h"
 #ifndef GRID_HEADER
 #define GRID_HEADER
 
 /**
- * @struct Grid grid.h
- * @brief Cette structure contient les informations 
- * concernant la grille du jeu et son contenu
- * @brief Contient les en-têtes du fichier grid.c
- * @file grid.h
- */
+    * @struct Grid grid.h
+    * @brief Structure de grille
+    *
+    * La structure de grille contient les informations de la grille qui sont : des murs, des  boites, un joueur, un but, une case vide, 
+    * un nombre de ligne et un nombre de colonne.
+*/
 
 
 struct Grid {
@@ -21,29 +29,37 @@ struct Grid {
 };
 
 /**
- * @fn struct Grid init_level(const char* file_path) 
- * @brief Un fichier de niveau est passé en paramètre pour remplir une structure
- * @param file_path Etant une chaine de caractères constante contenant le chemin d'accès fichier de niveau
- * @return Un élément Grid rempli avec les informations du fichier de niveau
- */
+    * @fn Grid init_level(const char* file_path)
+    * @brief Fonction qui initialise le niveau
+    *
+    * @param file_path Chemin du fichier
+    * @return grid Grille
+    *
+    * La fonction init_level initialise le niveau en lisant le fichier et en remplissant la grille.
+*/
 
 struct Grid init_level(const char* file_path);
 
 /**
- * @fn void display(struct Grid* grid)
- * @brief Affiche dans la console ce que contient la structure 
- * @param grid Un pointeur vers un élément de type Grid
- * @return Aucun
- */
+    * @fn void display(struct Grid *grid)
+    * @brief Fonction qui affiche la grille
+    *
+    * @param grid Grille
+    *
+    * La fonction display affiche la grille.
+*/
 
 void display(struct Grid *grid);
 
 /**
- * @fn bool is_level_completed(struct Grid* grid)
- * @brief Vérifie si le niveau est terminé
- * @param grid Un pointeur vers un élément de type Grid
- * @return Vrai si le niveau est terminé, faux sinon
- */
+ 	* @fn bool is_level_completed(struct Grid* grid)
+ 	* @brief Vérifie si le niveau est terminé
+	*
+ 	* @param grid Un pointeur vers un élément de type Grid
+ 	* @return Vrai si le niveau est terminé, faux sinon
+	*
+	* La fonction is_level_completed vérifie si le niveau est terminé en regardant si le nombre de buts est supérieur ou égal a zero.
+*/
 
 bool is_level_completed(struct Grid* grid);
 
