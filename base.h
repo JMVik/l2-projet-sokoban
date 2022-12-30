@@ -45,4 +45,18 @@ enum Direction{
 	BOTTOM
 };
 
+/**
+    * @enum Event
+    * @brief Evenement que peux prendre le joueur
+*/
+
+enum Event{
+    Quit,
+    Up,
+    Right,
+    Top,
+    Down,
+    None
+};
+
 #endif
