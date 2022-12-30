@@ -4,7 +4,7 @@
 #include <stdbool.h>
 
 int main(){
-	bool run = true;
+	/*bool run = true;
 	while(run){
 		char entry = fgetc(stdin);
 		switch(entry){
@@ -13,9 +13,10 @@ int main(){
 				break;
 			}
 		}
-	}
+	}*/
 	// on affiche le niveau en appelant la fonction display
-	display(init_level("level1.txt"));
+	struct Grid grid = init_level("./level1.txt");
+	display(&grid);
 	return 0;
 }
 
