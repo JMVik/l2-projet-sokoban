@@ -1,3 +1,11 @@
+/**
+    * @file grid.c
+    * @brief Programme pour remplir une grille avec les informations d'un fichier
+    * @author Théo.H et Jean-Matthieu.T
+    * @version 1.0 
+    * @date 21/11/2022
+*/
+
 #include "grid.h"
 #include <stdlib.h>
 #include <stdio.h>
