@@ -1,9 +1,9 @@
 /**
-    * \file grid.c
-    * \brief Programme pour remplir une grille avec les informations d'un fichier
-    * \author Théo.H et Jean-Matthieu.T
-    * \version 1.0 
-    * \date 21/11/2022
+    * @file grid.c
+    * @brief Programme pour remplir une grille avec les informations d'un fichier
+    * @author Théo.H et Jean-Matthieu.T
+    * @version 1.0 
+    * @date 21/11/2022
 */
 
 #include <stdio.h>
@@ -12,23 +12,24 @@
 #include <player.c>
 
 /**
-    * \struct grid
-    * \brief Structure de grille
+    * @struct Grid grid.h
+    * @brief Structure de grille
     *
     * La structure de grille contient les informations de la grille qui sont : des murs, des  boites, un joueur, un but, une case vide, 
     * un nombre de ligne et un nombre de colonne.
 */
 
-struct Grid{
+struct Grid {
 	enum CaseType** game_grid; ///< Tableau contenant les entités présents dans le jeu
 	int column_number; ///< Nombre de colonne de game_grid
 	int row_number; ///< Nomber de ligne de game_grid
 	Player player; ///< Position du joueur
-} *Grid;
+	int goal_number; ///< Nombre de cibles dans le niveau
+};
 
 /**
-    * \enum CaseType
-    * \brief Type de case
+    * @enum CaseType
+    * @brief Type de case
     *
     * CaseType est un type d'énumération qui contient les différents types de cases qui sont : un mur, une boite, un joueur, un but, une case vide.
 */
@@ -42,8 +43,8 @@ enum CaseType{
 };
 
 /**
-    * \enum Direction
-    * \brief Direction que peux prendre le joueur
+    * @enum Direction
+    * @brief Direction que peux prendre le joueur
 */
 
 enum Direction{
@@ -54,55 +55,60 @@ enum Direction{
 };
 
 /**
-    * \fn Grid init_level(const char* file_path)
-    * \brief Fonction qui initialise le niveau
+    * @fn Grid init_level(const char* file_path)
+    * @brief Fonction qui initialise le niveau
     *
-    * \param file_path Chemin du fichier
-    * \return grid Grille
+    * @param file_path Chemin du fichier
+    * @return grid Grille
     *
     * La fonction init_level initialise le niveau en lisant le fichier et en remplissant la grille.
 */
 
-Grid init_level(const char* file_path){
-
+struct Grid init_level(const char* file_path){
 	FILE* file = fopen(file_path, "r");
 	if(!file){
 		fprintf(stderr, "Error %s not found", file_path);
 		exit(-1);
 	}
-	char line[100] = {0};
-	int number_column = 0;
-	int number_row = 0;
-	int number_goals = 0;
-	fgets(line, 100, file);
-	sscanf(line, "%d %d %d", &number_column, &number_row, &number_goals);
-	grid.colum_number = number_column;
+	char line[100] = {0};	// on crée un tableau de char
+	int number_column = 0; // nombre de colonnes
+	int number_row = 0;	// nombre de lignes
+	int number_goals = 0;	// nombre d'objectifs
+	fgets(line, 100, file);	// on lit la première ligne du fichier
+	sscanf(line, "%d %d %d", &number_column, &number_row, &number_goals);	// on récupère les informations de la première ligne
+	struct Grid grid;
+	grid.column_number = number_column;
 	grid.row_number = number_row;
-	int current_row = 0;
-	int current_goal = 0;
-	while(fgets(line, 100, file)){
-		for(int i = 0; i < number_column; i++){
-			CaseType current_case = line[i];
-			grid.game_grid[current_row][i] = current_case;
+	grid.goal_number = number_goals;
+	for(int i = 0; i < number_row; i++){
+		fgets(line, 100, file);	// on lit la ligne
+		for(int j = 0; j < number_column; j++){
+			char c = line[j];
+			grid.game_grid[i][j] = c;
+			if(c == PLAYER){
+				Player player = grid.player;
+				player.x = j;
+				player.y = i;
+			}
 		}
-		current_row++;
 	}
 	fclose(file);
-	return &grid;
+	return grid;
 }
 
 /**
-    * \fn void display(Grid* grid)
-    * \brief Fonction qui affiche la grille
+    * @fn void display(struct Grid *grid)
+    * @brief Fonction qui affiche la grille
     *
-    * \param grid Grille
+    * @param grid Grille
     *
     * La fonction display affiche la grille.
 */
 
-void display(Grid* grid){
+void display(struct Grid *grid){
 	for(int i = 0; i < grid->row_number; i++){
-		for(int j = 0; j < grid->colum_number; j++){
+		for(int j = 0; j < grid->column_number; j++){
+			// on affiche le caractère
 			printf("%c", grid->game_grid[i][j]);
 		}
 		printf("\n");
@@ -110,8 +116,27 @@ void display(Grid* grid){
 }
 
 /**
-    * \struct Player
-    * \brief Structure de joueur
+ 	* @fn bool is_level_completed(struct Grid* grid)
+ 	* @brief Vérifie si le niveau est terminé
+	*
+ 	* @param grid Un pointeur vers un élément de type Grid
+ 	* @return Vrai si le niveau est terminé, faux sinon
+	*
+	* La fonction is_level_completed vérifie si le niveau est terminé en regardant si le nombre de buts est supérieur ou égal a zero.
+*/
+
+bool is_level_completed(struct Grid *grid){
+	int number_goals = grid->goal_number;
+	if(number_goals == 0){
+		return true;
+	}
+	return false;
+}
+
+/**
+    * @struct Player player.h
+    * @brief Cette structure contient les informations concernant la position du joueur
+    * @brief Contient les en-têtes du fichier player.c
     *
     * La structure de joueur contient les informations du joueur qui sont : une position en x et une position en y.
 */
@@ -122,5 +147,92 @@ struct Player{
 } *Player;
 
 /**
-    * Nous n'avons pas réussi a faire la fonction move_player.
-*/
+    * @fn void move_player(enum Direction d, struct Grid* g)
+    *
+    * @brief Déplace le joueur dans la direction d
+    *
+    * @param d Direction dans laquelle le joueur doit se déplacer
+    * @param g Pointeur vers la grille du jeu
+    *
+    * @return Renvoie la grille du jeu avec le joueur déplacé
+ */
+
+ struct Grid move_player(enum Direction d, struct Grid *g){
+    int x = g->player.x;
+    int y = g->player.y;
+    int x2 = x;
+    int y2 = y;
+    switch(d){
+        case TOP : {
+            y2++;
+            break;
+        }
+        case LEFT : {
+            x2--;
+            break;
+        }
+        case RIGHT : {
+            x2++;
+            break;
+        }
+        case BOTTOM : {
+            y2--;
+            break;
+        }
+    }
+    if(g->game_grid[y2][x2] == WALL || g->game_grid[y2][x2] == BOX_ON_GOAL){
+        printf("Impossible de se déplacer dans cette direction\n");
+        return *g;
+    }
+    if(g->game_grid[y2][x2] == BOX){
+        int x3 = x2;
+        int y3 = y2;
+        switch(d){
+            case TOP : {
+                y3++;
+                break;
+            }
+            case LEFT : {
+                x3--;
+                break;
+            }
+            case RIGHT : {
+                x3++;
+                break;
+            }
+            case BOTTOM : {
+                y3--;
+                break;
+            }
+        }
+        if(g->game_grid[y3][x3] != NONE && g->game_grid[y3][x3] != GOAL){
+            printf("Impossible de se déplacer dans cette direction\n");
+            return *g;
+        }
+        if(g->game_grid[y3][x3] == GOAL){
+            // On déplace la boite
+            g->game_grid[y3][x3] = BOX_ON_GOAL;
+            g->game_grid[y2][x2] = PLAYER;
+            g->game_grid[y][x] = NONE;
+            g->player.x = x2;
+            g->player.y = y2;
+            g->goal_number--;
+            printf("Le déplacement a été effectué\n");
+            printf("Nombre de cibles restantes : %d\n", g->goal_number);
+            return *g;
+        }
+        g->game_grid[y3][x3] = BOX;
+        g->game_grid[y2][x2] = PLAYER;
+        g->game_grid[y][x] = NONE;
+        g->player.x = x2;
+        g->player.y = y2;
+        printf("Le déplacement a été effectué\n");
+        return *g;
+    }
+    g->game_grid[y2][x2] = PLAYER;
+    g->game_grid[y][x] = NONE;
+    g->player.x = x2;
+    g->player.y = y2;
+    printf("Le déplacement a été effectué\n");
+    return *g;
+}
