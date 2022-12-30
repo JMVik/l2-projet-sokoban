@@ -55,6 +55,20 @@ enum Direction{
 };
 
 /**
+    * @enum Event
+    * @brief Evenement que peux prendre le joueur
+*/
+
+enum Event{
+    QUIT,
+    LEFT,
+    RIGHT,
+    TOP,
+    BOTTOM,
+    NONE
+};
+
+/**
     * @fn Grid init_level(const char* file_path)
     * @brief Fonction qui initialise le niveau
     *
@@ -64,36 +78,62 @@ enum Direction{
     * La fonction init_level initialise le niveau en lisant le fichier et en remplissant la grille.
 */
 
-struct Grid init_level(const char* file_path){
-	FILE* file = fopen(file_path, "r");
-	if(!file){
-		fprintf(stderr, "Error %s not found", file_path);
-		exit(-1);
-	}
-	char line[100] = {0};	// on crée un tableau de char
-	int number_column = 0; // nombre de colonnes
-	int number_row = 0;	// nombre de lignes
-	int number_goals = 0;	// nombre d'objectifs
-	fgets(line, 100, file);	// on lit la première ligne du fichier
-	sscanf(line, "%d %d %d", &number_column, &number_row, &number_goals);	// on récupère les informations de la première ligne
-	struct Grid grid;
-	grid.column_number = number_column;
-	grid.row_number = number_row;
-	grid.goal_number = number_goals;
-	for(int i = 0; i < number_row; i++){
-		fgets(line, 100, file);	// on lit la ligne
-		for(int j = 0; j < number_column; j++){
-			char c = line[j];
-			grid.game_grid[i][j] = c;
-			if(c == PLAYER){
-				Player player = grid.player;
-				player.x = j;
-				player.y = i;
-			}
-		}
-	}
-	fclose(file);
-	return grid;
+struct Grid init_level(const char* file_path) {
+  FILE* file = fopen(file_path, "r");
+  if (!file) {
+    fprintf(stderr, "Error: file %s not found\n", file_path);
+    exit(-1);
+  }
+
+  char line[100] = {0};  // on crée un tableau de char
+  int number_column = 0; // nombre de colonnes
+  int number_row = 0;    // nombre de lignes
+  int number_goals = 0;  // nombre d'objectifs
+
+  if (fgets(line, 100, file) != NULL) {
+    sscanf(line, "%d %d %d", &number_column, &number_row, &number_goals);
+  } else {
+    fprintf(stderr, "Error: invalid file format\n");
+    exit(-1);
+  }
+
+  if (number_column <= 0 || number_row <= 0) {
+    fprintf(stderr, "Error: invalid grid size\n");
+    exit(-1);
+  }
+
+  struct Grid grid;
+  grid.column_number = number_column;
+  grid.row_number = number_row;
+  grid.goal_number = number_goals;
+  grid.player.x = -1;
+  grid.player.y = -1;
+
+  for (int i = 0; i < number_row; i++) {
+    if (fgets(line, 100, file) != NULL) {
+      // On parcours chaque caractère de la ligne
+      for (int j = 0; j < number_column; j++) {
+        char c = line[j];
+        grid.game_grid[i][j] = c;
+        if (c == PLAYER) {
+          grid.player.x = j;
+          grid.player.y = i;
+        }
+      }
+    } else {
+      fprintf(stderr, "Error: invalid file format\n");
+      exit(-1);
+    }
+  }
+
+  fclose(file);
+
+  if (grid.player.x == -1 || grid.player.y == -1) {
+    fprintf(stderr, "Error: player not found\n");
+    exit(-1);
+  }
+
+  return grid;
 }
 
 /**
@@ -106,13 +146,34 @@ struct Grid init_level(const char* file_path){
 */
 
 void display(struct Grid *grid){
-	for(int i = 0; i < grid->row_number; i++){
-		for(int j = 0; j < grid->column_number; j++){
-			// on affiche le caractère
-			printf("%c", grid->game_grid[i][j]);
-		}
-		printf("\n");
-	}
+    for(int i = 0; i < grid->row_number; i++){
+        for(int j = 0; j < grid->column_number; j++){
+            switch (grid->game_grid[i][j]) {
+                case PLAYER:
+                    printf("@");
+                    break;
+                case WALL:
+                    printf("#");
+                    break;
+                case BOX:
+                    printf("$");
+                    break;
+                case GOAL:
+                    printf(".");
+                    break;
+                case BOX_ON_GOAL:
+                    printf("*");
+                    break;
+                case NONE:
+                    printf(" ");
+                    break;
+                default:
+                    printf("?");
+                    break;
+            }
+        }
+        printf("\n");
+    }
 }
 
 /**
