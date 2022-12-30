@@ -1,3 +1,11 @@
+/**
+    * @file player.c
+    * @brief Programme pour mouvoir un joueur dans une grille
+    * @author Théo.H et Jean-Matthieu.T
+    * @version 1.0 
+    * @date 21/11/2022
+*/
+
 #include <stdlib.h>
 #include <stdio.h>
 #include "grid.h"
